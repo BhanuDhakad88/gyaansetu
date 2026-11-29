@@ -182,7 +182,6 @@ def ask_ai(data: Question):
                         "Never produce malformed LaTeX or broken mathematical notation. "
                         "Do not put mathematical expressions inside Markdown code blocks. "
                         "Keep ordinary text in normal Hindi without unnecessary LaTeX."
-                        
                     ),
                 },
                 {"role": "user", "content": data.question},
@@ -214,7 +213,7 @@ def generate_visual(data: VisualizeRequest):
         raise HTTPException(status_code=500, detail="Groq API key is not configured.")
 
     try:
-        client = Groq(api_key=api_key)
+        client = Groq(api_key=api_key, timeout=90.0, max_retries=5)
 
         response = client.chat.completions.create(
             model="openai/gpt-oss-120b",
