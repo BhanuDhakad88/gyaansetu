@@ -1,7 +1,6 @@
-
-
 <!DOCTYPE html>
 <html lang="hi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,22 +9,22 @@
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-<script>
-window.MathJax = {
-    tex: {
-        inlineMath: [['\\(', '\\)']],
-        displayMath: [['\\[', '\\]']]
-    },
-    options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    },
-    startup: {
-        typeset: false
-    }
-};
-</script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            startup: {
+                typeset: false
+            }
+        };
+    </script>
 
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 
     <style>
@@ -62,10 +61,13 @@ window.MathJax = {
             padding: 25px;
             background: white;
             border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
         }
 
-        h2, #answer h1, #answer h2, #answer h3 {
+        h2,
+        #answer h1,
+        #answer h2,
+        #answer h3 {
             color: #1d4ed8;
         }
 
@@ -120,7 +122,8 @@ window.MathJax = {
             margin: 15px 0;
         }
 
-        #answer th, #answer td {
+        #answer th,
+        #answer td {
             border: 1px solid #cbd5e1;
             padding: 10px;
             text-align: left;
@@ -141,7 +144,8 @@ window.MathJax = {
             color: #475569;
         }
 
-        #status, #voiceStatus {
+        #status,
+        #voiceStatus {
             margin-top: 12px;
             color: #64748b;
         }
@@ -152,72 +156,69 @@ window.MathJax = {
             color: #64748b;
         }
 
-@keyframes wireFlow {
-    from {
-        stroke-dashoffset: 12;
-    }
-    to {
-        stroke-dashoffset: 0;
-    }
-}
+        @keyframes wireFlow {
+            from {
+                stroke-dashoffset: 12;
+            }
 
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🌱 GyaanSetu</h1>
-    <p>Learn in Your Language | सीखो अपनी भाषा में</p>
-</header>
+    <header>
+        <h1>🌱 GyaanSetu</h1>
+        <p>Learn in Your Language | सीखो अपनी भाषा में</p>
+    </header>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Namaste Student! 👋</h2>
+        <h2>Namaste Student! 👋</h2>
 
-    <p>
-        Apna Science ka question poochho.
-        GyaanSetu tumhe simple Hindi mein samjhayega.
-    </p>
+        <p>
+            Apna Science ka question poochho.
+            GyaanSetu tumhe simple Hindi mein samjhayega.
+        </p>
 
-    <textarea
-        id="question"
-        placeholder="Jaise: प्रकाश संश्लेषण क्या है? इसे आसान भाषा में समझाओ..."
-    ></textarea>
+        <textarea id="question" placeholder="Jaise: प्रकाश संश्लेषण क्या है? इसे आसान भाषा में समझाओ..."></textarea>
 
-    <button type="button" id="voiceButton" onclick="startVoiceInput()">
-        🎤 Speak Your Question
-    </button>
+        <button type="button" id="voiceButton" onclick="startVoiceInput()">
+            🎤 Speak Your Question
+        </button>
 
-    <p id="voiceStatus"></p>
+        <p id="voiceStatus"></p>
 
-    <button type="button" id="askButton" onclick="askQuestion()">
-        Ask GyaanSetu ✨
-    </button>
+        <button type="button" id="askButton" onclick="askQuestion()">
+            Ask GyaanSetu ✨
+        </button>
 
-    <div id="status"></div>
+        <div id="status"></div>
 
-    <div id="result">
+        <div id="result">
 
-        <h3>📚 GyaanSetu ka Answer</h3>
+            <h3>📚 GyaanSetu ka Answer</h3>
 
-        <div id="answer"></div>
+            <div id="answer"></div>
 
-<!-- Dynamic Visual Learning Section -->
-<div id="visualSection" style="
+            <!-- Dynamic Visual Learning Section -->
+            <div id="visualSection" style="
     display:none;
     margin-top:25px;
     padding:20px;
     background:#f0fdf4;
     border-radius:16px;
 ">
-    <h2>🎬 देखो और समझो</h2>
+                <h2>🎬 देखो और समझो</h2>
 
-    <h3 id="visualTitle"></h3>
-    <p id="visualDescription"></p>
+                <h3 id="visualTitle"></h3>
+                <p id="visualDescription"></p>
 
-    
-<div id="visualCanvas" style="
+
+                <div id="visualCanvas" style="
     position:relative;
     width:100%;
     height:440px;
@@ -227,7 +228,7 @@ window.MathJax = {
     overflow-x:auto;
     overflow-y:hidden;
 ">
-    <div id="visualStage" style="
+                    <div id="visualStage" style="
         position:relative;
         width:100%;
         min-width:760px;
@@ -236,409 +237,501 @@ window.MathJax = {
             radial-gradient(#dbeafe 1px, transparent 1px);
         background-size:20px 20px;
     ">
-        <svg id="visualSvg"
-             viewBox="0 0 100 100"
-             preserveAspectRatio="none"
-             style="position:absolute;width:100%;height:100%;inset:0;">
-        </svg>
+                        <svg id="visualSvg" viewBox="0 0 100 100" preserveAspectRatio="none"
+                            style="position:absolute;width:100%;height:100%;inset:0;">
+                        </svg>
 
-        <div id="visualElements"></div>
-    </div>
-</div>
+                        <div id="visualElements"></div>
+                    </div>
+                </div>
 
-    <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" onclick="playVisual()">▶️ Play</button>
-        <button type="button" onclick="pauseVisual()">⏸️ Pause</button>
-        <button type="button" onclick="replayVisual()">🔄 Replay</button>
-    </div>
+                <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" onclick="playVisual()">▶️ Play</button>
+                    <button type="button" onclick="pauseVisual()">⏸️ Pause</button>
+                    <button type="button" onclick="replayVisual()">🔄 Replay</button>
+                </div>
 
-    <p id="visualStatus"></p>
-</div>
+                <p id="visualStatus"></p>
+            </div>
 
 
-<div id="quizSection" style="display:none; margin-top:25px; padding:20px; background:#fff7ed; border-radius:12px;">
-    <h3>🧠 Check Your Understanding!</h3>
-    <p id="quizQuestion"></p>
-    <div id="quizOptions"></div>
-    <p id="quizFeedback"></p>
+            <div id="quizSection"
+                style="display:none; margin-top:25px; padding:20px; background:#fff7ed; border-radius:12px;">
+                <h3>🧠 Check Your Understanding!</h3>
+                <p id="quizQuestion"></p>
+                <div id="quizOptions"></div>
+                <p id="quizFeedback"></p>
 
-    <button type="button" onclick="checkQuizAnswer()">
-        Check Answer
-    </button>
+                <button type="button" onclick="checkQuizAnswer()">
+                    Check Answer
+                </button>
 
-    <button type="button" onclick="nextQuizQuestion()">
-        Next Question →
-    </button>
-</div>
+                <button type="button" onclick="nextQuizQuestion()">
+                    Next Question →
+                </button>
+            </div>
 
 
-        <button
-            type="button"
-            id="listenButton"
-            onclick="speakAnswer()"
-            style="display:none;">
-            🔊 सुनकर समझें (Listen)
-        </button>
+            <button type="button" id="listenButton" onclick="speakAnswer()" style="display:none;">
+                🔊 सुनकर समझें (Listen)
+            </button>
 
-        <button
-            type="button"
-            id="stopButton"
-            onclick="stopAnswer()"
-            style="display:none;">
-            ⏹️ आवाज़ बंद करें
-        </button>
+            <button type="button" id="stopButton" onclick="stopAnswer()" style="display:none;">
+                ⏹️ आवाज़ बंद करें
+            </button>
+
+        </div>
 
     </div>
 
-</div>
+    <footer>
+        Made for Rural Students ❤️ | GyaanSetu
+    </footer>
 
-<footer>
-    Made for Rural Students ❤️ | GyaanSetu
-</footer>
+    <script>
 
-<script>
+        // ==================================
+        // 1. VOICE INPUT
+        // ==================================
 
-// ==================================
-// 1. VOICE INPUT
-// ==================================
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
 
-const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+        function startVoiceInput() {
 
-function startVoiceInput() {
+            const voiceStatus = document.getElementById("voiceStatus");
+            const voiceButton = document.getElementById("voiceButton");
+            const questionBox = document.getElementById("question");
 
-    const voiceStatus = document.getElementById("voiceStatus");
-    const voiceButton = document.getElementById("voiceButton");
-    const questionBox = document.getElementById("question");
-
-    if (!SpeechRecognition) {
-        voiceStatus.innerText =
-            "Voice input is not supported in this browser.";
-        return;
-    }
-
-    const recognition = new SpeechRecognition();
-
-    recognition.lang = "hi-IN";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-
-    recognition.onstart = function () {
-        voiceStatus.innerText =
-            "🎙️ Sun raha hoon... Ab apna question bolo.";
-
-        voiceButton.disabled = true;
-    };
-
-    recognition.onresult = function (event) {
-
-        const spokenText = event.results[0][0].transcript;
-
-        questionBox.value = spokenText;
-
-        voiceStatus.innerText =
-            "✅ Voice successfully converted to text!";
-    };
-
-    recognition.onerror = function (event) {
-        voiceStatus.innerText =
-            "Voice error: " + event.error;
-    };
-
-    recognition.onend = function () {
-        voiceButton.disabled = false;
-    };
-
-    recognition.start();
-}
-
-
-// ==================================
-// 2. LOAD HINDI VOICE
-// ==================================
-
-let availableVoices = [];
-
-function loadVoices() {
-
-    availableVoices = window.speechSynthesis.getVoices();
-
-}
-
-loadVoices();
-
-window.speechSynthesis.onvoiceschanged = loadVoices;
-
-
-// ==================================
-// 3. TEXT TO SPEECH
-// ==================================
-
-
-function speakAnswer() {
-    const synth = window.speechSynthesis;
-    const status = document.getElementById("status");
-    const answer = document.getElementById("answer").innerText;
-
-    if (!answer.trim()) {
-        status.innerText = "Pehle question poochho!";
-        return;
-    }
-
-    const voices = synth.getVoices();
-
-    const hindiVoice = voices.find(
-        voice => voice.lang.toLowerCase() === "hi-in"
-    );
-
-    if (!hindiVoice) {
-        status.innerText = "Hindi voice not found!";
-        return;
-    }
-
-    // Answer ko chhote sentences mein divide karo
-    const sentences = answer
-        .replace(/\s+/g, " ")
-        .match(/[^.!?।]+[.!?।]?/g) || [answer];
-
-    // Har sentence ko maximum 180 characters ke chunks mein baanto
-    const chunks = [];
-
-    sentences.forEach(sentence => {
-        sentence = sentence.trim();
-
-        while (sentence.length > 180) {
-            let splitAt = sentence.lastIndexOf(" ", 180);
-
-            if (splitAt < 50) {
-                splitAt = 180;
-            }
-
-            chunks.push(sentence.slice(0, splitAt).trim());
-            sentence = sentence.slice(splitAt).trim();
-        }
-
-        if (sentence) {
-            chunks.push(sentence);
-        }
-    });
-
-    synth.cancel();
-
-    let currentChunk = 0;
-
-    document.getElementById("stopButton").style.display = "inline-block";
-
-    function speakNextChunk() {
-        if (currentChunk >= chunks.length) {
-            status.innerText = "✅ Audio completed!";
-            document.getElementById("stopButton").style.display = "none";
-            return;
-        }
-
-        const speech = new SpeechSynthesisUtterance(chunks[currentChunk]);
-
-        speech.voice = hindiVoice;
-        speech.lang = "hi-IN";
-        speech.rate = 0.85;
-        speech.pitch = 1;
-
-        speech.onstart = function() {
-            status.innerText =
-                "🔊 सुन रहे हैं... Part " +
-                (currentChunk + 1) + " / " + chunks.length;
-        };
-
-        speech.onend = function() {
-            currentChunk++;
-            speakNextChunk();
-        };
-
-        speech.onerror = function(event) {
-            if (event.error === "interrupted" || event.error === "canceled") {
+            if (!SpeechRecognition) {
+                voiceStatus.innerText =
+                    "Voice input is not supported in this browser.";
                 return;
             }
 
-            status.innerText = "Speech error: " + event.error;
-            document.getElementById("stopButton").style.display = "none";
-        };
+            const recognition = new SpeechRecognition();
 
-        synth.speak(speech);
-    }
+            recognition.lang = "hi-IN";
+            recognition.continuous = false;
+            recognition.interimResults = false;
 
-    status.innerText = "🔊 Audio starting...";
-    setTimeout(speakNextChunk, 300);
-}
+            recognition.onstart = function () {
+                voiceStatus.innerText =
+                    "🎙️ Sun raha hoon... Ab apna question bolo.";
 
+                voiceButton.disabled = true;
+            };
 
-// ==================================
-// 4. STOP SPEAKING
-// ==================================
+            recognition.onresult = function (event) {
 
-function stopAnswer() {
+                const spokenText = event.results[0][0].transcript;
 
-    window.speechSynthesis.cancel();
+                questionBox.value = spokenText;
 
-    document.getElementById("stopButton").style.display =
-        "none";
+                voiceStatus.innerText =
+                    "✅ Voice successfully converted to text!";
+            };
 
-    document.getElementById("status").innerText =
-        "⏹️ Audio stopped.";
+            recognition.onerror = function (event) {
+                voiceStatus.innerText =
+                    "Voice error: " + event.error;
+            };
 
-}
+            recognition.onend = function () {
+                voiceButton.disabled = false;
+            };
 
-function renderAnswerWithMath(text) {
-    const mathExpressions = [];
-
-    const protectedText = text.replace(
-        /\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,
-        (match) => {
-            const placeholder = `MATHPLACEHOLDER${mathExpressions.length}END`;
-            mathExpressions.push(match);
-            return placeholder;
+            recognition.start();
         }
-    );
-
-    let html = marked.parse(protectedText);
-
-    mathExpressions.forEach((expression, index) => {
-        html = html.replace(
-            `MATHPLACEHOLDER${index}END`,
-            expression
-        );
-    });
-
-    return html;
-}
 
 
-// ==================================
-// 5. ASK AI QUESTION
-// ==================================
+        // ==================================
+        // 2. LOAD HINDI VOICE
+        // ==================================
 
-async function askQuestion() {
+        let availableVoices = [];
 
-    const question =
-        document.getElementById("question").value.trim();
+        function loadVoices() {
 
-    const button =
-        document.getElementById("askButton");
+            availableVoices = window.speechSynthesis.getVoices();
 
-    const status =
-        document.getElementById("status");
+        }
 
-    const result =
-        document.getElementById("result");
+        loadVoices();
 
-    const answer =
-        document.getElementById("answer");
+        window.speechSynthesis.onvoiceschanged = loadVoices;
 
-    if (!question) {
 
-        status.innerText = "Pehle apna question likho!";
+        // ==================================
+        // 3. TEXT TO SPEECH
+        // ==================================
 
-        return;
-    }
+        function getSpeechFriendlyText() {
+            const answerElement = document.getElementById("answer");
+            const clone = answerElement.cloneNode(true);
 
-    window.speechSynthesis.cancel();
+            // Tables ko readable sentences mein convert karo
+            clone.querySelectorAll("table").forEach(table => {
+                const rows = Array.from(table.rows);
+                const headers = rows.length
+                    ? Array.from(rows[0].cells).map(cell =>
+                        cell.innerText.trim()
+                    )
+                    : [];
 
-    document.getElementById("stopButton").style.display =
-        "none";
+                const tableText = rows.map((row, index) => {
+                    const cells = Array.from(row.cells).map(cell =>
+                        cell.innerText.trim()
+                    );
 
-    document.getElementById("listenButton").style.display =
-        "none";
+                    if (index === 0 && headers.length > 0) {
+                        return "";
+                    }
 
-    button.disabled = true;
+                    return cells.map((value, i) => {
+                        const heading = headers[i] || `Column ${i + 1}`;
+                        return `${heading}: ${value}`;
+                    }).join(". ") + ".";
+                }).filter(Boolean).join(" ");
 
-    button.innerText = "Thinking...";
+                table.replaceWith(document.createTextNode(
+                    "Table. " + tableText + " End of table. "
+                ));
+            });
 
-    status.innerText =
-        "GyaanSetu tumhare question ka answer taiyar kar raha hai...";
+            // Lists ko natural pause ke saath read karo
+            clone.querySelectorAll("li").forEach(item => {
+                item.textContent = item.innerText + ". ";
+            });
 
-    result.style.display = "none";
+            return clone.innerText
+                .replace(/\s+/g, " ")
+                .trim();
+        }
 
-    try {
 
-        const response = await fetch(
-            "http://localhost:8000/ask",
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    question: question
-                })
+        function speakAnswer() {
+            const synth = window.speechSynthesis;
+            const status = document.getElementById("status");
+            const answer = getSpeechFriendlyText();
+            if (!answer.trim()) {
+                status.innerText = "Pehle question poochho!";
+                return;
             }
-        );
 
-        const data = await response.json();
+            const voices = synth.getVoices();
 
-        if (!response.ok) {
-
-            throw new Error(
-                data.detail || "AI service failed"
+            const hindiVoice = voices.find(
+                v => v.lang.toLowerCase() === "hi-in"
             );
 
+            const englishVoice =
+                voices.find(v => v.lang.toLowerCase() === "en-in") ||
+                voices.find(v => v.lang.toLowerCase().startsWith("en-")) ||
+                voices.find(v => v.lang.toLowerCase() === "en");
+
+            if (!hindiVoice) {
+                status.innerText = "Hindi voice not found!";
+                return;
+            }
+
+            // Answer ko sentences mein divide karo
+            const sentences = answer
+                .replace(/\s+/g, " ")
+                .match(/[^.!?।]+[.!?।]?/g) || [answer];
+
+            const chunks = [];
+
+            sentences.forEach(sentence => {
+                sentence = sentence.trim();
+
+                while (sentence.length > 180) {
+                    let splitAt = sentence.lastIndexOf(" ", 180);
+
+                    if (splitAt < 50) splitAt = 180;
+
+                    chunks.push(sentence.slice(0, splitAt).trim());
+                    sentence = sentence.slice(splitAt).trim();
+                }
+
+                if (sentence) chunks.push(sentence);
+            });
+
+            // Hindi aur English text ko alag karo
+            const speechQueue = [];
+
+            chunks.forEach(chunk => {
+                const parts = chunk.split(
+                    /([A-Za-z][A-Za-z0-9'’-]*(?:\s+[A-Za-z][A-Za-z0-9'’-]*)*)/
+                );
+
+                parts.forEach(part => {
+                    if (!part) return;
+
+                    const isEnglish = /[A-Za-z]/.test(part);
+                    const lang = isEnglish ? "en" : "hi";
+
+                    const last = speechQueue[speechQueue.length - 1];
+
+                    // Same language ke parts ko combine karo
+                    if (last && last.lang === lang) {
+                        last.text += part;
+                    } else {
+                        speechQueue.push({
+                            text: part,
+                            lang: lang
+                        });
+                    }
+                });
+            });
+
+            synth.cancel();
+
+            let currentChunk = 0;
+
+            document.getElementById("stopButton").style.display =
+                "inline-block";
+
+            function speakNextChunk() {
+                if (currentChunk >= speechQueue.length) {
+                    status.innerText = "✅ Audio completed!";
+                    document.getElementById("stopButton").style.display =
+                        "none";
+                    return;
+                }
+
+                const part = speechQueue[currentChunk];
+
+                const speech = new SpeechSynthesisUtterance(part.text);
+
+                if (part.lang === "en") {
+                    speech.voice = englishVoice || null;
+                    speech.lang = englishVoice?.lang || "en-US";
+                    speech.rate = 0.95;
+                } else {
+                    speech.voice = hindiVoice;
+                    speech.lang = "hi-IN";
+                    speech.rate = 0.85;
+                }
+
+                speech.pitch = 1;
+
+                speech.onstart = function () {
+                    status.innerText =
+                        "🔊 सुन रहे हैं... Part " +
+                        (currentChunk + 1) + " / " + speechQueue.length;
+                };
+
+                speech.onend = function () {
+                    const previousLang = part.lang;
+
+                    currentChunk++;
+
+                    if (currentChunk >= speechQueue.length) {
+                        speakNextChunk();
+                        return;
+                    }
+
+                    const nextLang = speechQueue[currentChunk].lang;
+
+                    // Natural pause between sentences and voice changes
+                    let pause = 350;
+
+                    if (previousLang !== nextLang) {
+                        pause = 600;
+                    }
+
+                    setTimeout(() => {
+                        speakNextChunk();
+                    }, pause);
+                };
+                speech.onerror = function (event) {
+                    if (
+                        event.error === "interrupted" ||
+                        event.error === "canceled"
+                    ) return;
+
+                    status.innerText = "Speech error: " + event.error;
+                    document.getElementById("stopButton").style.display =
+                        "none";
+                };
+
+                synth.speak(speech);
+            }
+
+            status.innerText = "🔊 Audio starting...";
+            setTimeout(speakNextChunk, 300);
         }
 
-        answer.innerHTML = renderAnswerWithMath(data.answer);
 
-if (window.MathJax && window.MathJax.typesetPromise) {
-    await window.MathJax.typesetPromise([answer]);
-}
-        generateQuiz(question, data.answer);
-generateVisual(question, data.answer);
-    
+        // ==================================
+        // 4. STOP SPEAKING
+        // ==================================
 
-        result.style.display = "block";
+        function stopAnswer() {
 
-        document.getElementById("listenButton").style.display =
-            "inline-block";
+            window.speechSynthesis.cancel();
 
-        status.innerText = "Answer ready! 🎉";
+            document.getElementById("stopButton").style.display =
+                "none";
 
-    } catch (error) {
+            document.getElementById("status").innerText =
+                "⏹️ Audio stopped.";
 
-        status.innerText =
-            "Error: " + error.message;
+        }
 
-    } finally {
+        function renderAnswerWithMath(text) {
+            const mathExpressions = [];
 
-        button.disabled = false;
+            const protectedText = text.replace(
+                /\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,
+                (match) => {
+                    const placeholder = `MATHPLACEHOLDER${mathExpressions.length}END`;
+                    mathExpressions.push(match);
+                    return placeholder;
+                }
+            );
 
-        button.innerText = "Ask GyaanSetu ✨";
+            let html = marked.parse(protectedText);
 
-    }
+            mathExpressions.forEach((expression, index) => {
+                html = html.replace(
+                    `MATHPLACEHOLDER${index}END`,
+                    expression
+                );
+            });
 
-}
-
-let quizQuestions = [];
-let currentQuizIndex = 0;
-let quizAnswered = false;
-let quizScore = 0;
+            return html;
+        }
 
 
-async function generateQuiz(topic, lesson) {
-    const quizSection = document.getElementById("quizSection");
-    const quizQuestion = document.getElementById("quizQuestion");
-    const quizOptions = document.getElementById("quizOptions");
-    const quizFeedback = document.getElementById("quizFeedback");
+        // ==================================
+        // 5. ASK AI QUESTION
+        // ==================================
 
-    quizSection.style.display = "block";
-    quizQuestion.innerText = "Preparing your quiz...";
-    quizOptions.innerHTML = "";
-    quizFeedback.innerText = "";
+        async function askQuestion() {
 
-    try {
-        const response = await fetch("http://localhost:8000/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                question: `You are an expert school science teacher creating an educational quiz for GyaanSetu.
+            const question =
+                document.getElementById("question").value.trim();
+
+            const button =
+                document.getElementById("askButton");
+
+            const status =
+                document.getElementById("status");
+
+            const result =
+                document.getElementById("result");
+
+            const answer =
+                document.getElementById("answer");
+
+            if (!question) {
+
+                status.innerText = "Pehle apna question likho!";
+
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            document.getElementById("stopButton").style.display =
+                "none";
+
+            document.getElementById("listenButton").style.display =
+                "none";
+
+            button.disabled = true;
+
+            button.innerText = "Thinking...";
+
+            status.innerText =
+                "GyaanSetu tumhare question ka answer taiyar kar raha hai...";
+
+            result.style.display = "none";
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:8000/ask",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            question: question
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.detail || "AI service failed"
+                    );
+
+                }
+
+                answer.innerHTML = renderAnswerWithMath(data.answer);
+
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    await window.MathJax.typesetPromise([answer]);
+                }
+                generateQuiz(question, data.answer);
+                generateVisual(question, data.answer);
+
+
+                result.style.display = "block";
+
+                document.getElementById("listenButton").style.display =
+                    "inline-block";
+
+                status.innerText = "Answer ready! 🎉";
+
+            } catch (error) {
+
+                status.innerText =
+                    "Error: " + error.message;
+
+            } finally {
+
+                button.disabled = false;
+
+                button.innerText = "Ask GyaanSetu ✨";
+
+            }
+
+        }
+
+        let quizQuestions = [];
+        let currentQuizIndex = 0;
+        let quizAnswered = false;
+        let quizScore = 0;
+
+
+        async function generateQuiz(topic, lesson) {
+            const quizSection = document.getElementById("quizSection");
+            const quizQuestion = document.getElementById("quizQuestion");
+            const quizOptions = document.getElementById("quizOptions");
+            const quizFeedback = document.getElementById("quizFeedback");
+
+            quizSection.style.display = "block";
+            quizQuestion.innerText = "Preparing your quiz...";
+            quizOptions.innerHTML = "";
+            quizFeedback.innerText = "";
+
+            try {
+                const response = await fetch("http://localhost:8000/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        question: `You are an expert school science teacher creating an educational quiz for GyaanSetu.
 
 TOPIC: ${topic}
 
@@ -704,314 +797,314 @@ JSON SAFETY RULES:
 
 - Return JSON only.
 - Do not include Markdown, code fences, headings or additional text.`
-            })
-        });
+                    })
+                });
 
-        const data = await response.json();
+                const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(data.detail || "Quiz generation failed");
+                if (!response.ok) {
+                    throw new Error(data.detail || "Quiz generation failed");
+                }
+
+                const cleaned = data.answer
+                    .replace(/```json/gi, "")
+                    .replace(/```/g, "")
+                    .trim();
+
+                const start = cleaned.indexOf("[");
+                const end = cleaned.lastIndexOf("]");
+
+                if (start === -1 || end === -1) {
+                    throw new Error("AI did not return valid quiz data");
+                }
+
+                quizQuestions = JSON.parse(cleaned.substring(start, end + 1));
+
+                if (
+                    !Array.isArray(quizQuestions) ||
+                    quizQuestions.length !== 3 ||
+                    !quizQuestions.every(q =>
+                        typeof q.question === "string" &&
+                        Array.isArray(q.options) &&
+                        q.options.length === 4 &&
+                        Number.isInteger(q.answer) &&
+                        q.answer >= 0 &&
+                        q.answer <= 3 &&
+                        typeof q.explanation === "string"
+                    )
+                ) {
+                    throw new Error("Quiz data format is incorrect. Please try again.");
+                }
+
+                currentQuizIndex = 0;
+                quizScore = 0;
+                showQuizQuestion();
+
+            } catch (error) {
+                quizQuestion.innerText = "Quiz could not be loaded. Please try again.";
+                quizFeedback.innerText = error.message;
+            }
         }
 
-        const cleaned = data.answer
-            .replace(/```json/gi, "")
-            .replace(/```/g, "")
-            .trim();
 
-        const start = cleaned.indexOf("[");
-        const end = cleaned.lastIndexOf("]");
+        function showQuizQuestion() {
+            quizAnswered = false;
+            selectedQuizAnswer = null;
+            const item = quizQuestions[currentQuizIndex];
 
-        if (start === -1 || end === -1) {
-            throw new Error("AI did not return valid quiz data");
+            if (!item) return;
+
+            quizAnswered = false;
+
+            document.getElementById("quizQuestion").innerText =
+                `Question ${currentQuizIndex + 1} of ${quizQuestions.length}: ${item.question}`;
+
+            document.getElementById("quizFeedback").innerText = "";
+
+            const optionsBox = document.getElementById("quizOptions");
+            optionsBox.innerHTML = "";
+
+            item.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.innerText = option;
+                button.style.display = "block";
+                button.style.width = "100%";
+                button.style.textAlign = "left";
+                button.style.margin = "8px 0";
+
+                button.onclick = () => selectQuizAnswer(index, button);
+
+                optionsBox.appendChild(button);
+            });
         }
 
-        quizQuestions = JSON.parse(cleaned.substring(start, end + 1));
+        let selectedQuizAnswer = null;
 
-        if (
-            !Array.isArray(quizQuestions) ||
-            quizQuestions.length !== 3 ||
-            !quizQuestions.every(q =>
-                typeof q.question === "string" &&
-                Array.isArray(q.options) &&
-                q.options.length === 4 &&
-                Number.isInteger(q.answer) &&
-                q.answer >= 0 &&
-                q.answer <= 3 &&
-                typeof q.explanation === "string"
-            )
-        ) {
-            throw new Error("Quiz data format is incorrect. Please try again.");
+        function selectQuizAnswer(selectedIndex, selectedButton) {
+            if (quizAnswered) return;
+
+            selectedQuizAnswer = selectedIndex;
+
+            document.querySelectorAll("#quizOptions button").forEach(button => {
+                button.style.border = "2px solid transparent";
+                button.style.background = "#2563eb";
+            });
+
+            selectedButton.style.border = "3px solid #f59e0b";
+            selectedButton.style.background = "#1e40af";
+
+            document.getElementById("quizFeedback").innerText =
+                "आपने option चुन लिया है। अब Check Answer दबाएँ।";
         }
 
-        currentQuizIndex = 0;
-        quizScore = 0;
-        showQuizQuestion();
+        function checkQuizAnswer() {
+            if (quizAnswered) return;
 
-    } catch (error) {
-        quizQuestion.innerText = "Quiz could not be loaded. Please try again.";
-        quizFeedback.innerText = error.message;
-    }
-}
+            if (selectedQuizAnswer === null) {
+                document.getElementById("quizFeedback").innerText =
+                    "पहले कोई एक option चुनो!";
+                return;
+            }
 
+            quizAnswered = true;
 
-function showQuizQuestion() {
-    quizAnswered = false;
-    selectedQuizAnswer = null;
-    const item = quizQuestions[currentQuizIndex];
+            const item = quizQuestions[currentQuizIndex];
+            const feedback = document.getElementById("quizFeedback");
 
-    if (!item) return;
+            if (selectedQuizAnswer === item.answer) {
+                quizScore++;
 
-    quizAnswered = false;
+                feedback.innerText =
+                    "✅ बिल्कुल सही! " + item.explanation;
+            } else {
+                feedback.innerText =
+                    "❌ गलत जवाब! सही जवाब: " +
+                    item.options[item.answer] +
+                    ". " + item.explanation;
+            }
 
-    document.getElementById("quizQuestion").innerText =
-        `Question ${currentQuizIndex + 1} of ${quizQuestions.length}: ${item.question}`;
-
-    document.getElementById("quizFeedback").innerText = "";
-
-    const optionsBox = document.getElementById("quizOptions");
-    optionsBox.innerHTML = "";
-
-    item.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.innerText = option;
-        button.style.display = "block";
-        button.style.width = "100%";
-        button.style.textAlign = "left";
-        button.style.margin = "8px 0";
-
-        button.onclick = () => selectQuizAnswer(index, button);
-
-        optionsBox.appendChild(button);
-    });
-}
-
-let selectedQuizAnswer = null;
-
-function selectQuizAnswer(selectedIndex, selectedButton) {
-    if (quizAnswered) return;
-
-    selectedQuizAnswer = selectedIndex;
-
-    document.querySelectorAll("#quizOptions button").forEach(button => {
-        button.style.border = "2px solid transparent";
-        button.style.background = "#2563eb";
-    });
-
-    selectedButton.style.border = "3px solid #f59e0b";
-    selectedButton.style.background = "#1e40af";
-
-    document.getElementById("quizFeedback").innerText =
-        "आपने option चुन लिया है। अब Check Answer दबाएँ।";
-}
-
-function checkQuizAnswer() {
-    if (quizAnswered) return;
-
-    if (selectedQuizAnswer === null) {
-        document.getElementById("quizFeedback").innerText =
-            "पहले कोई एक option चुनो!";
-        return;
-    }
-
-    quizAnswered = true;
-
-    const item = quizQuestions[currentQuizIndex];
-    const feedback = document.getElementById("quizFeedback");
-
-    if (selectedQuizAnswer === item.answer) {
-        quizScore++;
-
-        feedback.innerText =
-            "✅ बिल्कुल सही! " + item.explanation;
-    } else {
-        feedback.innerText =
-            "❌ गलत जवाब! सही जवाब: " +
-            item.options[item.answer] +
-            ". " + item.explanation;
-    }
-
-    document.querySelectorAll("#quizOptions button").forEach(button => {
-        button.disabled = true;
-    });
-}
-
-
-function nextQuizQuestion() {
-    if (!quizAnswered) {
-        document.getElementById("quizFeedback").innerText =
-            "पहले इस सवाल का जवाब दो!";
-        return;
-    }
-
-    currentQuizIndex++;
-
-    if (currentQuizIndex >= quizQuestions.length) {
-        document.getElementById("quizQuestion").innerText =
-            "🎉 Quiz Completed!";
-
-        document.getElementById("quizOptions").innerHTML = "";
-
-        document.getElementById("quizFeedback").innerText =
-            `Your Score: ${quizScore} / ${quizQuestions.length}`;
-
-        return;
-    }
-
-    showQuizQuestion();
-}
-
-
-// =====================================
-// GYAANSETU DYNAMIC VISUAL ENGINE
-// =====================================
-
-let visualAnimationTimer = null;
-let visualAnimationStep = 0;
-let visualSceneData = null;
-let visualPlaying = false;
-
-
-// Generate visual using backend API
-async function generateVisual(question, answer) {
-
-    const section = document.getElementById("visualSection");
-    const status = document.getElementById("visualStatus");
-
-    section.style.display = "block";
-    document.getElementById("visualTitle").innerText = "Visual तैयार हो रहा है...";
-    document.getElementById("visualDescription").innerText = "";
-    document.getElementById("visualElements").innerHTML = "";
-    document.getElementById("visualSvg").innerHTML = "";
-
-    status.innerText = "कृपया इंतजार करें...";
-
-    try {
-
-        const response = await fetch("http://localhost:8000/visualize", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                question: question,
-                answer: answer
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.detail || "Visual generation failed");
+            document.querySelectorAll("#quizOptions button").forEach(button => {
+                button.disabled = true;
+            });
         }
 
-        if (!data.supported) {
-            document.getElementById("visualTitle").innerText =
-                "इस topic का visual उपलब्ध नहीं है";
 
-            status.innerText = data.reason || "इस concept के लिए visual तैयार नहीं हो पाया।";
-            return;
+        function nextQuizQuestion() {
+            if (!quizAnswered) {
+                document.getElementById("quizFeedback").innerText =
+                    "पहले इस सवाल का जवाब दो!";
+                return;
+            }
+
+            currentQuizIndex++;
+
+            if (currentQuizIndex >= quizQuestions.length) {
+                document.getElementById("quizQuestion").innerText =
+                    "🎉 Quiz Completed!";
+
+                document.getElementById("quizOptions").innerHTML = "";
+
+                document.getElementById("quizFeedback").innerText =
+                    `Your Score: ${quizScore} / ${quizQuestions.length}`;
+
+                return;
+            }
+
+            showQuizQuestion();
         }
 
-        visualSceneData = data;
 
-        document.getElementById("visualTitle").innerText = data.title;
-        document.getElementById("visualDescription").innerText = data.description;
+        // =====================================
+        // GYAANSETU DYNAMIC VISUAL ENGINE
+        // =====================================
 
-        renderVisual(data);
-
-        status.innerText = "✅ Visual तैयार है! Play दबाकर देखो।";
-
-    } catch (error) {
-
-        console.error("VISUAL ERROR:", error);
-
-        document.getElementById("visualTitle").innerText =
-            "Visual नहीं बन पाया";
-
-        status.innerText = error.message;
-    }
-}
+        let visualAnimationTimer = null;
+        let visualAnimationStep = 0;
+        let visualSceneData = null;
+        let visualPlaying = false;
 
 
-// Render AI-generated elements and connections
-function renderVisual(data) {
-    // Reset previous animation safely
-clearTimeout(visualAnimationTimer);
+        // Generate visual using backend API
+        async function generateVisual(question, answer) {
 
-visualPlaying = false;
-visualAnimationStep = 0;
+            const section = document.getElementById("visualSection");
+            const status = document.getElementById("visualStatus");
 
-    const container = document.getElementById("visualElements");
-    const svg = document.getElementById("visualSvg");
+            section.style.display = "block";
+            document.getElementById("visualTitle").innerText = "Visual तैयार हो रहा है...";
+            document.getElementById("visualDescription").innerText = "";
+            document.getElementById("visualElements").innerHTML = "";
+            document.getElementById("visualSvg").innerHTML = "";
 
-    container.innerHTML = "";
-    svg.innerHTML = "";
+            status.innerText = "कृपया इंतजार करें...";
 
-    // Draw connections first
-    data.connections.forEach(connection => {
+            try {
 
-        const from = data.elements.find(
-            element => element.id === connection.from_id
-        );
+                const response = await fetch("http://localhost:8000/visualize", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        answer: answer
+                    })
+                });
 
-        const to = data.elements.find(
-            element => element.id === connection.to_id
-        );
+                const data = await response.json();
 
-        if (!from || !to) return;
+                if (!response.ok) {
+                    throw new Error(data.detail || "Visual generation failed");
+                }
 
-        const line = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "line"
-        );
+                if (!data.supported) {
+                    document.getElementById("visualTitle").innerText =
+                        "इस topic का visual उपलब्ध नहीं है";
 
-      
-const dx = to.x - from.x;
-const dy = to.y - from.y;
-const distance = Math.sqrt(dx * dx + dy * dy);
+                    status.innerText = data.reason || "इस concept के लिए visual तैयार नहीं हो पाया।";
+                    return;
+                }
 
-const offset = 8;
-const startX = from.x + (dx / distance) * offset;
-const startY = from.y + (dy / distance) * offset;
-const endX = to.x - (dx / distance) * offset;
-const endY = to.y - (dy / distance) * offset;
+                visualSceneData = data;
 
-line.setAttribute("x1", startX);
-line.setAttribute("y1", startY);
-line.setAttribute("x2", endX);
-line.setAttribute("y2", endY);
+                document.getElementById("visualTitle").innerText = data.title;
+                document.getElementById("visualDescription").innerText = data.description;
 
+                renderVisual(data);
 
-        line.setAttribute("stroke", "#64748b");
-        line.style.opacity = "0";
-line.style.transition = "opacity 0.5s ease";
-        line.setAttribute("stroke-width", "0.6");
-        line.setAttribute("stroke-dasharray", "2 1");
-        line.setAttribute("marker-end", "url(#arrow)");
+                status.innerText = "✅ Visual तैयार है! Play दबाकर देखो।";
 
-line.dataset.fromId = connection.from_id;
-line.dataset.toId = connection.to_id;
+            } catch (error) {
 
-        
-line.setAttribute("stroke-dasharray", "3 2");
-line.setAttribute("stroke-dashoffset", "0");
-line.style.animation = "wireFlow 1s linear infinite";
+                console.error("VISUAL ERROR:", error);
 
-        svg.appendChild(line);
+                document.getElementById("visualTitle").innerText =
+                    "Visual नहीं बन पाया";
 
-        // Connection label
-       
-    });
+                status.innerText = error.message;
+            }
+        }
 
 
-    // Arrow definition
-    const defs = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "defs"
-    );
+        // Render AI-generated elements and connections
+        function renderVisual(data) {
+            // Reset previous animation safely
+            clearTimeout(visualAnimationTimer);
 
-    defs.innerHTML = `
+            visualPlaying = false;
+            visualAnimationStep = 0;
+
+            const container = document.getElementById("visualElements");
+            const svg = document.getElementById("visualSvg");
+
+            container.innerHTML = "";
+            svg.innerHTML = "";
+
+            // Draw connections first
+            data.connections.forEach(connection => {
+
+                const from = data.elements.find(
+                    element => element.id === connection.from_id
+                );
+
+                const to = data.elements.find(
+                    element => element.id === connection.to_id
+                );
+
+                if (!from || !to) return;
+
+                const line = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "line"
+                );
+
+
+                const dx = to.x - from.x;
+                const dy = to.y - from.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                const offset = 8;
+                const startX = from.x + (dx / distance) * offset;
+                const startY = from.y + (dy / distance) * offset;
+                const endX = to.x - (dx / distance) * offset;
+                const endY = to.y - (dy / distance) * offset;
+
+                line.setAttribute("x1", startX);
+                line.setAttribute("y1", startY);
+                line.setAttribute("x2", endX);
+                line.setAttribute("y2", endY);
+
+
+                line.setAttribute("stroke", "#64748b");
+                line.style.opacity = "0";
+                line.style.transition = "opacity 0.5s ease";
+                line.setAttribute("stroke-width", "0.6");
+                line.setAttribute("stroke-dasharray", "2 1");
+                line.setAttribute("marker-end", "url(#arrow)");
+
+                line.dataset.fromId = connection.from_id;
+                line.dataset.toId = connection.to_id;
+
+
+                line.setAttribute("stroke-dasharray", "3 2");
+                line.setAttribute("stroke-dashoffset", "0");
+                line.style.animation = "wireFlow 1s linear infinite";
+
+                svg.appendChild(line);
+
+                // Connection label
+
+            });
+
+
+            // Arrow definition
+            const defs = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "defs"
+            );
+
+            defs.innerHTML = `
         <marker id="arrow"
             markerWidth="6"
             markerHeight="6"
@@ -1022,19 +1115,19 @@ line.style.animation = "wireFlow 1s linear infinite";
         </marker>
     `;
 
-    svg.prepend(defs);
+            svg.prepend(defs);
 
 
-    // Draw visual elements
-    data.elements.forEach((element, index) => {
+            // Draw visual elements
+            data.elements.forEach((element, index) => {
 
-        const card = document.createElement("div");
+                const card = document.createElement("div");
 
-        card.className = "visual-node";
+                card.className = "visual-node";
 
-        card.dataset.index = index;
+                card.dataset.index = index;
 
-        card.style.cssText = `
+                card.style.cssText = `
             position:absolute;
             left:${element.x}%;
             top:${element.y}%;
@@ -1056,125 +1149,126 @@ line.style.animation = "wireFlow 1s linear infinite";
             opacity:0;
         `;
 
-        const emoji = document.createElement("div");
-        emoji.innerText = element.emoji;
-        emoji.style.fontSize = "27px";
+                const emoji = document.createElement("div");
+                emoji.innerText = element.emoji;
+                emoji.style.fontSize = "27px";
 
-        const label = document.createElement("div");
-        label.innerText = element.label;
-        label.style.cssText = `
+                const label = document.createElement("div");
+                label.innerText = element.label;
+                label.style.cssText = `
             font-size:12px;
             font-weight:600;
             color:#14532d;
             overflow-wrap:anywhere;
         `;
 
-        card.appendChild(emoji);
-        card.appendChild(label);
+                card.appendChild(emoji);
+                card.appendChild(label);
 
-        container.appendChild(card);
-    });
-}
-
-
-// Play animation step by step
-
-function playVisual() {
-
-    if (!visualSceneData || visualPlaying) return;
-
-    const nodes = document.querySelectorAll(".visual-node");
-    const lines = document.querySelectorAll("#visualSvg line");
-
-    if (nodes.length === 0) return;
-
-    visualPlaying = true;
-
-    document.getElementById("visualStatus").innerText =
-        "▶️ Animation चल रही है...";
-
-    function showNextElement() {
-
-        if (!visualPlaying) return;
-
-        if (visualAnimationStep >= nodes.length) {
-
-            visualPlaying = false;
-            clearTimeout(visualAnimationTimer);
-
-            document.getElementById("visualStatus").innerText =
-                "✅ Animation पूरी हो गई!";
-
-            return;
+                container.appendChild(card);
+            });
         }
 
-        const index = visualAnimationStep;
-        const currentNode = nodes[index];
-        const currentId = visualSceneData.elements[index].id;
 
-        // Show one element
-        currentNode.style.opacity = "1";
-        currentNode.style.transform =
-            "translate(-50%,-50%) scale(1)";
+        // Play animation step by step
 
-        // Show arrows only when both connected elements are visible
-        lines.forEach(line => {
+        function playVisual() {
 
-            const fromIndex = visualSceneData.elements.findIndex(
-                element => element.id === line.dataset.fromId
-            );
+            if (!visualSceneData || visualPlaying) return;
 
-            const toIndex = visualSceneData.elements.findIndex(
-                element => element.id === line.dataset.toId
-            );
+            const nodes = document.querySelectorAll(".visual-node");
+            const lines = document.querySelectorAll("#visualSvg line");
 
-            if (fromIndex <= index && toIndex <= index) {
-                line.style.opacity = "1";
+            if (nodes.length === 0) return;
+
+            visualPlaying = true;
+
+            document.getElementById("visualStatus").innerText =
+                "▶️ Animation चल रही है...";
+
+            function showNextElement() {
+
+                if (!visualPlaying) return;
+
+                if (visualAnimationStep >= nodes.length) {
+
+                    visualPlaying = false;
+                    clearTimeout(visualAnimationTimer);
+
+                    document.getElementById("visualStatus").innerText =
+                        "✅ Animation पूरी हो गई!";
+
+                    return;
+                }
+
+                const index = visualAnimationStep;
+                const currentNode = nodes[index];
+                const currentId = visualSceneData.elements[index].id;
+
+                // Show one element
+                currentNode.style.opacity = "1";
+                currentNode.style.transform =
+                    "translate(-50%,-50%) scale(1)";
+
+                // Show arrows only when both connected elements are visible
+                lines.forEach(line => {
+
+                    const fromIndex = visualSceneData.elements.findIndex(
+                        element => element.id === line.dataset.fromId
+                    );
+
+                    const toIndex = visualSceneData.elements.findIndex(
+                        element => element.id === line.dataset.toId
+                    );
+
+                    if (fromIndex <= index && toIndex <= index) {
+                        line.style.opacity = "1";
+                    }
+
+                });
+
+                visualAnimationStep++;
+
+                visualAnimationTimer = setTimeout(
+                    showNextElement,
+                    1200
+                );
             }
 
-        });
-
-        visualAnimationStep++;
-
-        visualAnimationTimer = setTimeout(
-            showNextElement,
-            1200
-        );
-    }
-
-    showNextElement();
-}
+            showNextElement();
+        }
 
 
-function pauseVisual() {
+        function pauseVisual() {
 
-    clearTimeout(visualAnimationTimer);
+            clearTimeout(visualAnimationTimer);
 
-    visualPlaying = false;
+            visualPlaying = false;
 
-    document.getElementById("visualStatus").innerText =
-        "⏸️ Animation रोक दी गई।";
-}
+            document.getElementById("visualStatus").innerText =
+                "⏸️ Animation रोक दी गई।";
+        }
 
 
-function replayVisual() {
+        function replayVisual() {
 
-    clearTimeout(visualAnimationTimer);
+            clearTimeout(visualAnimationTimer);
 
-    visualPlaying = false;
-    visualAnimationStep = 0;
+            visualPlaying = false;
+            visualAnimationStep = 0;
 
-    if (visualSceneData) {
+            if (visualSceneData) {
 
-        renderVisual(visualSceneData);
+                renderVisual(visualSceneData);
 
-        playVisual();
-    }
-}
+                playVisual();
+            }
+        }
 
 
 
-</script>
+    </script>
 
 </body>
+
 </html>
