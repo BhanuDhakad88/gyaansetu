@@ -1,0 +1,53 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in GyaanSetu.
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for helping improve GyaanSetu!"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clearly explain the problem.
+      placeholder: Describe what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Explain how to reproduce this bug.
+      placeholder: |
+        1. Open GyaanSetu.
+        2. Enter a question.
+        3. Click Submit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Browser, operating system, etc.
+    validations:
+      required: false
