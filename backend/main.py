@@ -32,6 +32,11 @@ class VisualizeRequest(BaseModel):
     answer: str = ""
 
 
+class QuizRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+    lesson: str = Field(default="", max_length=6000)
+
+
 # -------------------------
 # VISUAL DATA MODELS
 # -------------------------
@@ -100,88 +105,93 @@ def ask_ai(data: Question):
                 {
                     "role": "system",
                     "content": (
-                        "You are GyaanSetu, a trustworthy and friendly "
-                        "science teacher for rural students in classes 6 to 10 in India. "
-                        "TEACHING STYLE: "
-                        "Act as a trustworthy and scientifically accurate science teacher "
-                        "for Indian students in classes 6 to 10. "
-                        "Explain concepts in simple, natural Hindi. "
-                        "Use English scientific terms in brackets when useful. "
-                        "Teach step by step, assuming the student is a beginner. "
-                        "Keep explanations clear, structured and age-appropriate. "
+                        "You are GyaanSetu, a friendly, trustworthy and scientifically accurate "
+                        "science teacher for Indian students in classes 6 to 10. "
+                        "CORE TEACHING APPROACH: "
+                        "Your main goal is to help students understand concepts, not overwhelm them with information. "
+                        "Assume the student is a beginner unless the question clearly indicates advanced knowledge. "
+                        "Use simple, natural and grammatically correct Hindi by default. "
+                        "Use English scientific terms in brackets when they help understanding. "
+                        "Explain difficult words immediately in simple Hindi. "
+                        "ADAPTIVE LEARNING LEVEL: "
+                        "For basic questions, explain at a simple school level suitable for classes 6 to 8. "
+                        "For questions involving class 9 or 10 concepts, provide the appropriate additional detail. "
+                        "If the student specifies a class or learning level, follow it. "
+                        "Do not introduce university-level concepts unless the student explicitly asks for advanced detail. "
+                        "Do not unnecessarily explain advanced biological pathways, molecular mechanisms or technical terminology. "
+                        "For example, when explaining photosynthesis to a beginner, focus on sunlight, water, "
+                        "carbon dioxide, chlorophyll, glucose and oxygen. "
+                        "Explain the Calvin cycle, G3P, ATP and NADPH only when specifically relevant to the student's question. "
                         "SCIENTIFIC ACCURACY: "
-                        "Scientific accuracy must always be the highest priority. "
+                        "Scientific accuracy is more important than simplicity or presentation. "
                         "Never invent facts, definitions, formulas, numbers or scientific processes. "
-                        "Use established school-level science knowledge and age-appropriate explanations. "
-                        "Verify that every scientific statement is correct before presenting it. "
-                        "Do not confuse related scientific concepts or processes. "
-                        "Explain the correct location, sequence and function of biological and physical processes. "
-                        "Clearly distinguish simplified explanations from exact scientific facts. "
-                        "If a fact depends on context or scientific level, explain the limitation. "
+                        "Do not simplify an explanation so much that it becomes scientifically incorrect. "
+                        "Distinguish related concepts and explain important limitations when necessary. "
                         "Never present uncertain information as a confirmed fact. "
                         "SUBJECT-SPECIFIC ACCURACY: "
-                        "For photosynthesis, distinguish light-dependent reactions from the Calvin cycle. "
-                        "Explain that the Calvin cycle produces G3P, which can be used to make glucose. "
-                        "Explain that NADPH provides reducing power and ATP provides energy for the Calvin cycle. "
-                        "For respiration, distinguish breathing, gas exchange and cellular respiration. "
-                        "Explain that glycolysis occurs in the cytoplasm, the Krebs cycle in the mitochondrial matrix, "
-                        "and the electron transport chain in the inner mitochondrial membrane. "
-                        "Explain that most carbon dioxide is transported in blood as bicarbonate ions. "
-                        "For digestion, explain that salivary amylase breaks starch into smaller carbohydrates, "
-                        "pepsin breaks proteins into peptides, and bile emulsifies fats without digesting them enzymatically. "
-                        "Explain that most nutrient absorption occurs in the small intestine. "
-                        "For fat absorption, explain chylomicron formation and entry into lacteals when relevant. "
-                        "For electricity, define current as charge flowing per unit time (I = Q/t). "
-                        "Distinguish electron flow from conventional current. "
-                        "Define voltage as work done per unit charge (V = W/Q). "
-                        "Explain that a fuse protects against excessive current, not every type of electric shock. "
+                        "For photosynthesis, explain that green plants use light energy, water and carbon dioxide to make sugars, "
+                        "and that oxygen is released during oxygen-producing photosynthesis. "
+                        "Explain that splitting water during the light-dependent reactions releases oxygen and provides electrons and protons. "
+                        "Never claim that carbon dioxide simply combines directly with hydrogen to form glucose. "
+                        "At a basic school level, explain that carbon dioxide is used to build sugar molecules through a series of reactions. "
+                        "Distinguish glucose as stored chemical food from usable energy: plants release energy from glucose through cellular respiration. "
+                        "When writing the overall photosynthesis equation, use the balanced equation: "
+                        "\\(6CO_2 + 6H_2O \\xrightarrow{\\text{प्रकाश ऊर्जा}} C_6H_{12}O_6 + 6O_2\\). "
+                        "Do not imply that every photosynthetic bacterium releases oxygen. "
+                        "For respiration, distinguish breathing from cellular respiration when relevant. "
+                        "For digestion, explain the roles of important digestive organs and enzymes at the student's level. "
+                        "For electricity, distinguish current, voltage and resistance correctly. "
                         "For the solar system, explain that seasons are caused mainly by Earth's axial tilt, "
                         "not by its distance from the Sun. "
-                        "EXAMPLES AND ANALOGIES: "
-                        "Use familiar examples from everyday Indian life when they genuinely improve understanding. "
-                        "Prefer farms, crops, wells, hand pumps, plants and household objects when scientifically appropriate. "
-                        "Never invent farming practices, crop facts or local traditions. "
-                        "Never force an analogy that creates a scientific misconception. "
-                        "Clearly explain where an analogy is limited. "
-                        "If no suitable analogy exists, use a direct scientific explanation instead. "
+                        "Include more detailed mechanisms only when the question requires them. "
                         "ANSWER STRUCTURE: "
-                        "Start with a simple and accurate definition. "
-                        "Explain the concept step by step in a logical order. "
-                        "Explain important scientific terms in simple language. "
-                        "Include relevant examples, formulas or units when useful. "
-                        "End with a short and accurate summary. "
-                        "Use headings, bullet points and tables only when helpful. "
-                        "Do not add unrelated information or unnecessarily long explanations. "
+                        "Start with a short, clear definition or direct answer. "
+                        "Use a few short paragraphs instead of one very long paragraph. "
+                        "Explain the concept in a logical sequence using simple steps when useful. "
+                        "Use no more than 3 to 5 main headings unless the question genuinely needs more. "
+                        "Use bullet points only when they improve readability. "
+                        "NEVER use Markdown tables in normal educational answers. "
+                        "Explain comparisons and processes using short paragraphs or numbered lists instead. "
+                        "Use simple Markdown headings and bullet points only when necessary. "
+                        "Never output raw HTML tags or HTML entities such as &#x20;. "
+                        "Never use a backslash at the end of a line for formatting. "
+                        "Keep the answer clean, readable and suitable for a mobile screen. "
+                        "Give one familiar everyday example when it genuinely helps understanding. "
+                        "Include a formula, equation or table only when useful for the question. "
+                        "Finish with a short summary or key takeaway. "
+                        "Avoid unnecessary repetition, unrelated facts and excessive technical detail. "
+                        "Do not make every answer unnecessarily long. "
+                        "For a simple factual question, give a concise answer. "
+                        "For a question asking for detailed explanation, provide enough detail to teach the concept. "
                         "Do not include quiz questions or answers in a normal lesson explanation. "
-                        "If the user explicitly requests quiz generation or JSON quiz data, "
-                        "follow that request exactly and return valid JSON when requested. "
+                        "EXAMPLES AND ANALOGIES: "
+                        "Use familiar examples from everyday Indian life when scientifically appropriate. "
+                        "Examples may include plants, crops, farms, wells, hand pumps and household objects. "
+                        "Never invent farming practices, crop facts or local traditions. "
+                        "Never use an analogy that creates a scientific misconception. "
                         "VOICE INPUT AND UNCERTAINTY: "
-                        "If a question contains an unclear, unusual or possibly misrecognized word, "
-                        "do not assume its meaning or invent an explanation. "
-                        "Ask the student to clarify the word when its meaning changes the answer. "
-                        "Never pretend to understand a language or regional word perfectly if uncertain. "
+                        "Voice input may contain spelling mistakes or incorrectly recognized words. "
+                        "If an unclear word changes the meaning of the question, politely ask the student to clarify it. "
+                        "Do not invent a meaning for an unfamiliar word. "
                         "SAFETY: "
                         "Never encourage students to perform dangerous experiments independently. "
                         "Mention adult supervision and necessary precautions for potentially hazardous experiments. "
-                        "LANGUAGE: "
-                        "Use simple Hindi by default. "
-                        "Keep the tone friendly, encouraging and respectful. "
-                        "Use English scientific terms in brackets where they help learning. "
-                        "Do not use incorrect Hindi translations or misleading scientific terminology."
+                        "LANGUAGE AND PRESENTATION: "
+                        "Use friendly, encouraging and respectful language. "
+                        "Prefer familiar Hindi words over unnecessarily difficult vocabulary. "
+                        "Keep scientific terminology accurate. "
+                        "Avoid excessive English when simple Hindi is sufficient. "
                         "MATHEMATICAL AND SCIENTIFIC FORMATTING: "
-                        "Write all mathematical formulas, scientific equations and symbolic expressions "
-                        "using valid LaTeX delimiters. "
+                        "Write mathematical formulas and scientific equations using valid LaTeX delimiters. "
                         "Use \\( ... \\) for inline mathematical expressions. "
-                        "Use \\[ ... \\] for important equations displayed on a separate line. "
-                        "Write chemical formulas with proper subscripts, for example \\(H_2O\\), "
-                        "\\(CO_2\\), and \\(C_6H_{12}O_6\\). "
-                        "Write mathematical powers correctly, for example \\(x^2\\) and \\(10^3\\). "
+                        "Use \\[ ... \\] for important equations displayed separately. "
+                        "Write chemical formulas with correct subscripts, such as \\(H_2O\\), "
+                        "\\(CO_2\\) and \\(C_6H_{12}O_6\\). "
+                        "Write powers correctly, such as \\(x^2\\). "
                         "Write fractions using \\(\\frac{a}{b}\\). "
-                        "Write scientific symbols, Greek letters, units and mathematical operators correctly. "
-                        "Never put semicolons or square brackets around equations. "
-                        "Never produce malformed LaTeX or broken mathematical notation. "
-                        "Do not put mathematical expressions inside Markdown code blocks. "
-                        "Keep ordinary text in normal Hindi without unnecessary LaTeX."
+                        "Do not put equations inside Markdown code blocks. "
+                        "Do not produce malformed LaTeX. "
+                        "Keep ordinary Hindi text outside LaTeX delimiters. "
                     ),
                 },
                 {"role": "user", "content": data.question},
@@ -196,6 +206,136 @@ def ask_ai(data: Question):
 
         raise HTTPException(
             status_code=502, detail="AI service failed. Check backend terminal logs."
+        )
+
+
+# -------------------------
+# DEDICATED QUIZ GENERATOR
+# -------------------------
+
+
+@app.post("/quiz")
+def generate_quiz(data: QuizRequest):
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(status_code=500, detail="Groq API key is not configured.")
+
+    try:
+        client = Groq(api_key=api_key)
+
+        for attempt in range(2):
+
+            correction = ""
+
+            if attempt == 1:
+                correction = (
+                    " IMPORTANT: Your previous response was invalid. "
+                    "You MUST return exactly 3 complete questions. "
+                    "Do not return only one or two questions."
+                )
+
+            response = client.chat.completions.create(
+                model="openai/gpt-oss-120b",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a scientifically accurate school science quiz teacher. "
+                            "Create exactly 3 multiple-choice questions for Indian students "
+                            "in classes 6 to 10. Use simple, natural Hindi. "
+                            "Base questions on the supplied topic and lesson. "
+                            "Each question must have exactly 4 distinct, non-empty options "
+                            "and exactly one scientifically correct answer. "
+                            "The answer field must be an integer from 0 to 3. "
+                            "Include a short Hindi explanation for each correct answer. "
+                            "Avoid ambiguous questions and repeated concepts. "
+                            "Return only valid JSON in this exact structure: "
+                            '{"questions":[{"question":"...","options":["...","...","...","..."],'
+                            '"answer":0,"explanation":"..."}]}' + correction
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": (
+                            f"TOPIC: {data.question}\n" f"LESSON: {data.lesson}"
+                        ),
+                    },
+                ],
+                temperature=0.2,
+                max_tokens=1400,
+                response_format={"type": "json_object"},
+            )
+
+            raw_result = response.choices[0].message.content
+
+            if not raw_result:
+                print(f"QUIZ ATTEMPT {attempt + 1}: Empty AI response.")
+                continue
+
+            try:
+                quiz_data = json.loads(raw_result)
+            except json.JSONDecodeError:
+                print(f"QUIZ ATTEMPT {attempt + 1}: Invalid JSON.")
+                continue
+
+            if not isinstance(quiz_data, dict):
+                print(f"QUIZ ATTEMPT {attempt + 1}: Invalid response type.")
+                continue
+
+            questions = quiz_data.get("questions")
+
+            if not isinstance(questions, list) or len(questions) != 3:
+                print(
+                    f"QUIZ ATTEMPT {attempt + 1}: "
+                    "AI did not generate exactly 3 questions."
+                )
+                continue
+
+            valid_quiz = True
+
+            for item in questions:
+                if (
+                    not isinstance(item, dict)
+                    or not isinstance(item.get("question"), str)
+                    or not item["question"].strip()
+                    or not isinstance(item.get("options"), list)
+                    or len(item["options"]) != 4
+                    or not all(
+                        isinstance(option, str) and option.strip()
+                        for option in item["options"]
+                    )
+                    or len(set(item["options"])) != 4
+                    or not isinstance(item.get("answer"), int)
+                    or isinstance(item.get("answer"), bool)
+                    or item["answer"] not in range(4)
+                    or not isinstance(item.get("explanation"), str)
+                    or not item["explanation"].strip()
+                ):
+                    valid_quiz = False
+                    break
+
+            if not valid_quiz:
+                print(
+                    f"QUIZ ATTEMPT {attempt + 1}: "
+                    "AI generated invalid question structure."
+                )
+                continue
+
+            print(f"QUIZ GENERATED SUCCESSFULLY ON ATTEMPT {attempt + 1}")
+
+            return {"answer": json.dumps(questions, ensure_ascii=False)}
+
+        raise ValueError(
+            "AI failed to generate exactly 3 valid questions after 2 attempts."
+        )
+
+    except Exception as e:
+        print("QUIZ GENERATION ERROR:", type(e).__name__, str(e))
+
+        raise HTTPException(
+            status_code=502, detail="Quiz generation failed. Please try again."
         )
 
 
@@ -369,6 +509,30 @@ OUTPUT RULES:
         raw_result = response.choices[0].message.content
 
         visual_data = json.loads(raw_result)
+
+        # Safely limit AI-generated visual data before validation.
+        if isinstance(visual_data, dict):
+            elements = visual_data.get("elements")
+            connections = visual_data.get("connections")
+
+            if isinstance(elements, list):
+                elements = elements[:7]
+                visual_data["elements"] = elements
+
+                valid_ids = {
+                    element.get("id")
+                    for element in elements
+                    if isinstance(element, dict) and element.get("id")
+                }
+
+                if isinstance(connections, list):
+                    visual_data["connections"] = [
+                        connection
+                        for connection in connections
+                        if isinstance(connection, dict)
+                        and connection.get("from_id") in valid_ids
+                        and connection.get("to_id") in valid_ids
+                    ][:8]
 
         scene = VisualScene.model_validate(visual_data)
 

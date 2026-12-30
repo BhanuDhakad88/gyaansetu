@@ -1,137 +1,112 @@
-# 🌱 GyaanSetu – Learn in Your Language
+# GyaanSetu 🌱
 
-**A Voice-First AI Learning Platform for Rural Students**
+**Breathe Knowledge. Build Understanding.**
 
-GyaanSetu is an AI-powered educational assistant designed to make science learning easier and more accessible for students in Classes 6–10, especially those from rural communities.
+GyaanSetu is an AI-powered multilingual learning platform designed to make education simple, interactive, and accessible. It helps students understand difficult academic concepts through AI-generated explanations, voice interaction, visual learning, and interactive quizzes.
 
-Students can ask questions using their voice or text and receive simple Hindi explanations, real-life examples, audio support, interactive quizzes, and visual learning experiences.
+## ✨ Features
 
-## 🎯 Problem
+- **AI-Powered Learning:** Ask academic questions and get easy-to-understand explanations.
+- **Multilingual Support:** Learn using Hindi and English.
+- **Voice Interaction:** Ask questions using voice and listen to responses.
+- **Visual Learning:** Understand complex concepts through visual diagrams and interactive explanations.
+- **Interactive Quizzes:** Generate practice questions, check answers, and improve understanding.
+- **Mathematical Support:** Understand mathematical expressions and scientific concepts.
+- **Responsive Interface:** Access the learning platform through a user-friendly web interface.
+- **Docker Support:** Run the application using Docker Compose.
 
-Many rural students face difficulties understanding scientific concepts because of language barriers, limited access to personalized learning support, and a lack of interactive educational resources.
+## 🛠️ Tech Stack
 
-## 💡 Our Solution
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
+- MathJax
+- DOMPurify
 
-GyaanSetu provides a voice-first AI learning experience that helps students understand science in simple, familiar language.
+**Backend**
+- Python
+- FastAPI
 
-## ✨ Key Features
-
-- 🎤 **Voice Input:** Ask science questions using your voice.
-- 🤖 **AI-Powered Explanations:** Get step-by-step explanations in simple Hindi.
-- 📚 **Text-Based Learning:** Type questions and explore scientific concepts.
-- 🔊 **Listen and Learn:** Listen to explanations using text-to-speech.
-- 🧠 **Interactive Quizzes:** Test your understanding with multiple-choice questions.
-- 📊 **Visual Learning:** Generate educational diagrams for supported science topics.
-- 🌾 **Everyday Examples:** Understand concepts through relatable real-life examples.
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python, FastAPI |
-| AI Model | Groq API – GPT-OSS-120B |
-| Voice Input | Web Speech API |
-| Text-to-Speech | Web Speech Synthesis API |
-| Visualizations | AI-generated structured JSON |
-| Containerization | Docker, Docker Compose |
-
-## 🚀 Run Locally Using Docker
-
-### Prerequisites
-
-- Docker Desktop
-- Git
-- Groq API Key
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/BhanuDhakad88/gyansetu.git
-cd gyansetu
-```
-
-### 2. Configure Environment Variables
-
-Create a `.env` file in the project root directory.
-
-Add your Groq API key:
-
-```env
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-Replace `your_groq_api_key_here` with your actual API key.
-
-**Important:** Never upload your `.env` file or API key to GitHub.
-
-### 3. Start the Application
-
-Run:
-
-```bash
-docker compose up --build -d
-```
-
-### 4. Open GyaanSetu
-
-Frontend:
-
-http://localhost:3000
-
-Backend API:
-
-http://localhost:8000
-
-API Documentation:
-
-http://localhost:8000/docs
-
-### 5. Stop the Application
-
-```bash
-docker compose down
-```
+**Infrastructure**
+- Docker
+- Docker Compose
+- Nginx
 
 ## 📁 Project Structure
 
 ```text
-gyansetu/
-│
+gyaansetu/
 ├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── Dockerfile
-│
+│   └── main.py
 ├── frontend/
 │   └── index.html
-│
+├── nginx.conf
 ├── docker-compose.yml
-├── .env
-├── .gitignore
-└── README.md
+├── README.md
+├── ROADMAP.md
+└── LICENSE
 ```
 
-## 🌍 Target Users
+## 🚀 Getting Started
 
-- Rural students studying in Classes 6–10.
-- Students who prefer learning science in Hindi.
-- Students who benefit from voice-based and visual learning.
+### Prerequisites
 
-## 🔮 Future Scope
+- Git
+- Docker Desktop
+- Docker Compose
 
-- Support for additional Indian regional languages.
-- Improved voice recognition for regional accents.
-- More science topics and interactive visualizations.
-- Personalized learning journeys and progress tracking.
-- Offline and low-connectivity learning support.
+### 1. Clone the repository
 
-## 🔗 Project Links
+```bash
+git clone https://github.com/BhanuDhakad88/gyaansetu.git
+cd gyaansetu
+```
 
-- **GitHub Repository:** https://github.com/BhanuDhakad88/gyansetu
+### 2. Start the application
 
-## 👨‍💻 Built For
+```bash
+docker compose up --build
+```
 
-**Scaler × Wispr Flow – India Runs on Voice Hackathon 2026**
+### 3. Open GyaanSetu
 
-*Making quality learning more accessible, one voice at a time.*
+Open the application in your browser using the local address configured in the Docker Compose and Nginx setup.
+
+## 🔌 API Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `/health` | Check backend health |
+| `/ask` | Ask educational questions |
+| `/quiz` | Generate learning quizzes |
+| `/visualize` | Generate visual learning content |
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+You can contribute by:
+- Reporting bugs.
+- Suggesting new features.
+- Improving documentation.
+- Fixing existing issues.
+- Submitting pull requests.
+
+Please check the project guidelines before contributing.
+
+## 🗺️ Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for planned improvements and future development goals.
+
+## ⚠️ Disclaimer
+
+GyaanSetu uses AI-generated educational content. AI responses may occasionally contain inaccuracies. Always verify important academic information using reliable learning resources.
+
+## 📄 License
+
+This project is licensed under the terms described in the [LICENSE](LICENSE) file.
+
+---
+
+**Made with ❤️ to make learning accessible for everyone.**
