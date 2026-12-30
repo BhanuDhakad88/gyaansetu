@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="hi">
 
 <head>
@@ -8,6 +8,7 @@
     <title>GyaanSetu - Learn in Your Language</title>
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
 
     <script>
         window.MathJax = {
@@ -144,6 +145,37 @@
             color: #475569;
         }
 
+
+        #answer .math-copy-wrapper {
+            display: inline-block;
+            max-width: 100%;
+            margin: 8px 0;
+        }
+
+        #answer .copy-equation-btn {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 5px 10px;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        #answer .copy-equation-btn:hover {
+            background: #dbeafe;
+        }
+
+
+        /* Improve Hindi text shaping inside MathJax */
+        #answer mjx-utext {
+            font-family: "Nirmala UI", "Noto Sans Devanagari",
+                Mangal, sans-serif !important;
+            display: contents;
+        }
+
         #status,
         #voiceStatus {
             margin-top: 12px;
@@ -165,6 +197,88 @@
                 stroke-dashoffset: 0;
             }
         }
+
+        /* Responsive layout */
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            width: 100%;
+            min-width: 320px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(750px, calc(100% - 32px));
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 16px;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            header {
+                padding: 18px 12px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            header p {
+                font-size: 14px;
+            }
+
+            .container {
+                width: calc(100% - 20px);
+                margin: 12px auto;
+                padding: 14px;
+                border-radius: 12px;
+            }
+
+            textarea {
+                min-height: 110px;
+                padding: 12px;
+                font-size: 16px;
+            }
+
+            button {
+                max-width: 100%;
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            #result {
+                padding: 14px;
+                margin-top: 18px;
+            }
+
+            #answer table {
+                display: block;
+                overflow-x: auto;
+                max-width: 100%;
+            }
+
+            footer {
+                padding: 16px 10px;
+                font-size: 13px;
+            }
+        }
     </style>
 </head>
 
@@ -184,7 +298,7 @@
             GyaanSetu tumhe simple Hindi mein samjhayega.
         </p>
 
-        <textarea id="question" placeholder="Jaise: प्रकाश संश्लेषण क्या है? इसे आसान भाषा में समझाओ..."></textarea>
+        <textarea id="question" placeholder="Jaise: प्रकाश संश्लेषण क्या है? इसे आसान भाषा में समझाओ"></textarea>
 
         <button type="button" id="voiceButton" onclick="startVoiceInput()">
             🎤 Speak Your Question
@@ -231,7 +345,7 @@
                     <div id="visualStage" style="
         position:relative;
         width:100%;
-        min-width:760px;
+        min-width:560px;
         height:420px;
         background:
             radial-gradient(#dbeafe 1px, transparent 1px);
@@ -581,11 +695,20 @@
 
         }
 
+
+        function escapeHtmlAttribute(value) {
+            return value
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
         function renderAnswerWithMath(text) {
             const mathExpressions = [];
 
             const protectedText = text.replace(
-                /\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,
+                /\\\[[\s\S]*?\\\]/g,
                 (match) => {
                     const placeholder = `MATHPLACEHOLDER${mathExpressions.length}END`;
                     mathExpressions.push(match);
@@ -593,18 +716,67 @@
                 }
             );
 
-            let html = marked.parse(protectedText);
-
+            let html = DOMPurify.sanitize(
+                marked.parse(protectedText),
+                {
+                    USE_PROFILES: { html: true }
+                }
+            );
             mathExpressions.forEach((expression, index) => {
+                const safeLatex = escapeHtmlAttribute(expression);
+
+                const mathWrapper = `
+            <span class="math-copy-wrapper" data-latex="${safeLatex}">
+                ${expression}
+            </span>
+        `;
+
                 html = html.replace(
                     `MATHPLACEHOLDER${index}END`,
-                    expression
+                    mathWrapper
                 );
             });
 
-            return html;
+            return DOMPurify.sanitize(html, {
+                USE_PROFILES: { html: true }
+            });
         }
 
+
+        function addMathCopyButtons(answer) {
+            const wrappers = answer.querySelectorAll(".math-copy-wrapper");
+
+            wrappers.forEach((wrapper) => {
+                if (wrapper.querySelector(".copy-equation-btn")) {
+                    return;
+                }
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "copy-equation-btn";
+                button.textContent = "Copy Equation";
+
+                button.addEventListener("click", async () => {
+                    try {
+                        await navigator.clipboard.writeText(
+                            wrapper.dataset.latex
+                        );
+
+                        button.textContent = "Copied!";
+
+                        setTimeout(() => {
+                            button.textContent = "Copy Equation";
+                        }, 2000);
+
+                    } catch (error) {
+                        button.textContent = "Copy failed";
+                    }
+                });
+
+                wrapper.appendChild(button);
+            });
+        }
 
         // ==================================
         // 5. ASK AI QUESTION
@@ -654,7 +826,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:8000/ask",
+                    "/api/ask",
                     {
                         method: "POST",
 
@@ -683,6 +855,7 @@
                 if (window.MathJax && window.MathJax.typesetPromise) {
                     await window.MathJax.typesetPromise([answer]);
                 }
+                addMathCopyButtons(answer);
                 generateQuiz(question, data.answer);
                 generateVisual(question, data.answer);
 
@@ -715,6 +888,7 @@
         let quizScore = 0;
 
 
+
         async function generateQuiz(topic, lesson) {
             const quizSection = document.getElementById("quizSection");
             const quizQuestion = document.getElementById("quizQuestion");
@@ -727,76 +901,12 @@
             quizFeedback.innerText = "";
 
             try {
-                const response = await fetch("http://localhost:8000/ask", {
+                const response = await fetch("/api/quiz", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        question: `You are an expert school science teacher creating an educational quiz for GyaanSetu.
-
-TOPIC: ${topic}
-
-LESSON EXPLANATION:
-${lesson || "Use the topic to create an appropriate school-level quiz."}
-
-QUIZ REQUIREMENTS:
-
-1. Generate exactly 3 multiple-choice questions.
-2. Target students studying in Classes 6 to 10.
-3. Use simple, natural and grammatically correct Hindi.
-4. Questions must be based on the topic and the lesson explanation.
-5. Test actual understanding, not just memorization.
-6. Include a suitable mix of:
-   - Concept understanding
-   - Scientific process or application
-   - Everyday-life application, wherever relevant
-7. Each question must have exactly 4 distinct options.
-8. Only ONE option must be scientifically correct.
-9. The correct answer must match the answer index exactly.
-10. Wrong options must be plausible but clearly incorrect.
-11. Avoid confusing, ambiguous or trick questions.
-12. Do not ask questions whose answers depend on multiple interpretations.
-13. Do not introduce facts that were not established in the lesson unless they are standard and scientifically correct school-level facts.
-14. Do not repeat the same concept in multiple questions.
-15. Provide a short explanation in simple Hindi explaining why the correct answer is right.
-16. Check the scientific accuracy of every question, option, answer and explanation before returning.
-17. Never invent scientific facts or use misleading examples.
-
-OUTPUT FORMAT:
-
-Return ONLY a valid JSON array in exactly this structure:
-
-[
-  {
-    "question": "प्रश्न यहाँ लिखें",
-    "options": [
-      "पहला विकल्प",
-      "दूसरा विकल्प",
-      "तीसरा विकल्प",
-      "चौथा विकल्प"
-    ],
-    "answer": 0,
-    "explanation": "सही उत्तर का छोटा और सरल कारण।"
-  }
-]
-
-IMPORTANT:
-- The answer must be an integer from 0 to 3.
-- 0 means first option, 1 means second, 2 means third, and 3 means fourth.
-- Every question must contain exactly 4 options.
-- Generate exactly 3 questions.
-
-JSON SAFETY RULES:
-
-- Never use LaTeX in quiz questions, options or explanations.
-- Never use backslash characters in the generated JSON content.
-- Write mathematical formulas in plain text, for example F = m × a.
-- Do not use Markdown formatting or code blocks.
-- Escape quotation marks correctly according to JSON syntax.
-- Ensure every string is valid JSON.
-- Ensure the complete response can be parsed using JSON.parse().
-
-- Return JSON only.
-- Do not include Markdown, code fences, headings or additional text.`
+                        question: topic,
+                        lesson: lesson || ""
                     })
                 });
 
@@ -827,13 +937,14 @@ JSON SAFETY RULES:
                         typeof q.question === "string" &&
                         Array.isArray(q.options) &&
                         q.options.length === 4 &&
+                        q.options.every(option => typeof option === "string" && option.trim()) &&
                         Number.isInteger(q.answer) &&
                         q.answer >= 0 &&
                         q.answer <= 3 &&
                         typeof q.explanation === "string"
                     )
                 ) {
-                    throw new Error("Quiz data format is incorrect. Please try again.");
+                    throw new Error("Quiz data format is incorrect.");
                 }
 
                 currentQuizIndex = 0;
@@ -841,11 +952,11 @@ JSON SAFETY RULES:
                 showQuizQuestion();
 
             } catch (error) {
+                quizQuestions = [];
                 quizQuestion.innerText = "Quiz could not be loaded. Please try again.";
                 quizFeedback.innerText = error.message;
             }
         }
-
 
         function showQuizQuestion() {
             quizAnswered = false;
@@ -981,7 +1092,7 @@ JSON SAFETY RULES:
 
             try {
 
-                const response = await fetch("http://localhost:8000/visualize", {
+                const response = await fetch("/api/visualize", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -1028,8 +1139,8 @@ JSON SAFETY RULES:
 
 
         // Render AI-generated elements and connections
+
         function renderVisual(data) {
-            // Reset previous animation safely
             clearTimeout(visualAnimationTimer);
 
             visualPlaying = false;
@@ -1037,68 +1148,67 @@ JSON SAFETY RULES:
 
             const container = document.getElementById("visualElements");
             const svg = document.getElementById("visualSvg");
+            const stage = document.getElementById("visualStage");
 
             container.innerHTML = "";
             svg.innerHTML = "";
 
-            // Draw connections first
-            data.connections.forEach(connection => {
+            // Group elements by their type
+            const columns = {
+                input: 12,
+                object: 38,
+                process: 64,
+                output: 88
+            };
 
-                const from = data.elements.find(
-                    element => element.id === connection.from_id
-                );
+            const groups = {};
 
-                const to = data.elements.find(
-                    element => element.id === connection.to_id
-                );
+            data.elements.forEach(element => {
+                const kind = columns[element.kind] !== undefined
+                    ? element.kind
+                    : "object";
 
-                if (!from || !to) return;
-
-                const line = document.createElementNS(
-                    "http://www.w3.org/2000/svg",
-                    "line"
-                );
-
-
-                const dx = to.x - from.x;
-                const dy = to.y - from.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-
-                const offset = 8;
-                const startX = from.x + (dx / distance) * offset;
-                const startY = from.y + (dy / distance) * offset;
-                const endX = to.x - (dx / distance) * offset;
-                const endY = to.y - (dy / distance) * offset;
-
-                line.setAttribute("x1", startX);
-                line.setAttribute("y1", startY);
-                line.setAttribute("x2", endX);
-                line.setAttribute("y2", endY);
-
-
-                line.setAttribute("stroke", "#64748b");
-                line.style.opacity = "0";
-                line.style.transition = "opacity 0.5s ease";
-                line.setAttribute("stroke-width", "0.6");
-                line.setAttribute("stroke-dasharray", "2 1");
-                line.setAttribute("marker-end", "url(#arrow)");
-
-                line.dataset.fromId = connection.from_id;
-                line.dataset.toId = connection.to_id;
-
-
-                line.setAttribute("stroke-dasharray", "3 2");
-                line.setAttribute("stroke-dashoffset", "0");
-                line.style.animation = "wireFlow 1s linear infinite";
-
-                svg.appendChild(line);
-
-                // Connection label
-
+                if (!groups[kind]) groups[kind] = [];
+                groups[kind].push(element);
             });
 
+            // Calculate enough vertical space for every node
+            const maxCount = Math.max(
+                1,
+                ...Object.values(groups).map(group => group.length)
+            );
 
-            // Arrow definition
+            const verticalGap = 110;
+            const stageHeight = Math.max(
+                420,
+                140 + (maxCount - 1) * verticalGap
+            );
+
+            stage.style.height = `${stageHeight}px`;
+
+            // Create collision-free position
+
+            const groupIndexes = {};
+
+            const positionedElements = data.elements.map(element => {
+                const kind = columns[element.kind] !== undefined
+                    ? element.kind
+                    : "object";
+
+                const index = groupIndexes[kind] || 0;
+                groupIndexes[kind] = index + 1;
+
+                const centerY = 70 + index * verticalGap;
+
+                return {
+                    ...element,
+                    layoutX: columns[kind],
+                    layoutY: (centerY / stageHeight) * 100
+                };
+            });
+
+            // Draw arrow definitions
+
             const defs = document.createElementNS(
                 "http://www.w3.org/2000/svg",
                 "defs"
@@ -1115,26 +1225,78 @@ JSON SAFETY RULES:
         </marker>
     `;
 
-            svg.prepend(defs);
+            svg.appendChild(defs);
 
+            // Draw connections using adjusted positions
+            data.connections.forEach(connection => {
+                const from = positionedElements.find(
+                    element => element.id === connection.from_id
+                );
 
-            // Draw visual elements
-            data.elements.forEach((element, index) => {
+                const to = positionedElements.find(
+                    element => element.id === connection.to_id
+                );
 
+                if (!from || !to) return;
+
+                const line = document.createElementNS(
+                    "http://www.w3.org/2000/svg",
+                    "line"
+                );
+
+                const dx = to.layoutX - from.layoutX;
+                const dy = to.layoutY - from.layoutY;
+                const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+
+                const offset = 8;
+
+                line.setAttribute(
+                    "x1",
+                    from.layoutX + (dx / distance) * offset
+                );
+                line.setAttribute(
+                    "y1",
+                    from.layoutY + (dy / distance) * offset
+                );
+                line.setAttribute(
+                    "x2",
+                    to.layoutX - (dx / distance) * offset
+                );
+                line.setAttribute(
+                    "y2",
+                    to.layoutY - (dy / distance) * offset
+                );
+
+                line.setAttribute("stroke", "#64748b");
+                line.setAttribute("stroke-width", "0.6");
+                line.setAttribute("stroke-dasharray", "3 2");
+                line.setAttribute("marker-end", "url(#arrow)");
+
+                line.style.opacity = "0";
+                line.style.transition = "opacity 0.5s ease";
+                line.style.animation = "wireFlow 1s linear infinite";
+
+                line.dataset.fromId = connection.from_id;
+                line.dataset.toId = connection.to_id;
+
+                svg.appendChild(line);
+            });
+
+            // Draw nodes
+            positionedElements.forEach((element, index) => {
                 const card = document.createElement("div");
 
                 card.className = "visual-node";
-
                 card.dataset.index = index;
 
                 card.style.cssText = `
             position:absolute;
-            left:${element.x}%;
-            top:${element.y}%;
-            transform:translate(-50%,-50%);
+            left:${element.layoutX}%;
+            top:${element.layoutY}%;
+            transform:translate(-50%,-50%) scale(0.9);
             width:105px;
-            min-height:75px;
-            padding:8px 4px;
+            min-height:85px;
+            padding:8px 5px;
             background:#ffffff;
             border:2px solid #86efac;
             border-radius:12px;
@@ -1150,7 +1312,7 @@ JSON SAFETY RULES:
         `;
 
                 const emoji = document.createElement("div");
-                emoji.innerText = element.emoji;
+                emoji.innerText = element.emoji || "📘";
                 emoji.style.fontSize = "27px";
 
                 const label = document.createElement("div");
@@ -1164,11 +1326,57 @@ JSON SAFETY RULES:
 
                 card.appendChild(emoji);
                 card.appendChild(label);
-
                 container.appendChild(card);
             });
         }
 
+
+        // Enable mouse drag and touch scrolling for visual diagram
+        const visualCanvas = document.getElementById("visualCanvas");
+
+        let isDraggingVisual = false;
+        let dragStartX = 0;
+        let initialScrollLeft = 0;
+
+        visualCanvas.style.cursor = "grab";
+        visualCanvas.style.userSelect = "none";
+        visualCanvas.style.touchAction = "pan-x pan-y";
+
+        visualCanvas.addEventListener("pointerdown", (event) => {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+
+            isDraggingVisual = true;
+            dragStartX = event.clientX;
+            initialScrollLeft = visualCanvas.scrollLeft;
+
+            visualCanvas.style.cursor = "grabbing";
+
+            if (event.pointerType === "mouse") {
+                visualCanvas.setPointerCapture(event.pointerId);
+            }
+        });
+
+        visualCanvas.addEventListener("pointermove", (event) => {
+            if (!isDraggingVisual) return;
+
+            const distance = event.clientX - dragStartX;
+            visualCanvas.scrollLeft = initialScrollLeft - distance;
+        });
+
+        function stopVisualDragging(event) {
+            isDraggingVisual = false;
+            visualCanvas.style.cursor = "grab";
+
+            if (
+                event.pointerType === "mouse" &&
+                visualCanvas.hasPointerCapture(event.pointerId)
+            ) {
+                visualCanvas.releasePointerCapture(event.pointerId);
+            }
+        }
+
+        visualCanvas.addEventListener("pointerup", stopVisualDragging);
+        visualCanvas.addEventListener("pointercancel", stopVisualDragging);
 
         // Play animation step by step
 
